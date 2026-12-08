@@ -170,6 +170,75 @@ gas    0.00000043 ETH for both transfers of the send
 [send](https://basescan.org/tx/0xe3a5a4e959a42002ce641d561e011002d353bd536b39e80ae8d932e5b771b47d) ·
 [send fee](https://basescan.org/tx/0x09a9a82ee60351abda15a16b4916a83a96c563345f4d8316f88693995e61ecc0)
 
+**Utility** · what $HAJ does in haj, as of Dec 7, 2026 · `live` is every member, `testing` is the owner and testers, Dec 18 is when Season 1 claims open
+
+```
+spend   swim       burn $HAJ for credit with Swim, haj's trading agent                                  live
+                   sent from the member's wallet to 0x…dEaD, out of circulation for good (the token has no
+                   burn function, so the supply still reads 1,000,000) · each call uses its models' cost × 2
+        respawn    100 HAJ to the founder starts a busted paper book again at $100,000                  live
+        click      stake $HAJ that a price touches a band in a two-second window, settled on Hyperliquid's
+                   own ticks · staked from and paid back to the member's wallet                         live
+        compute    credit for haj's OpenAI-compatible API, in $HAJ (what it sells for in this pool right
+                   now + 2%, never under its 6-hour median) or USDC · paid to haj's treasury            testing
+        x402       the same API paid per call from any wallet, $HAJ or USDC, no account                 testing
+trade   ventures   every venture coin is bought and sold in $HAJ, from the member's wallet (below)      live
+        wallet     buy $HAJ from any EVM wallet, send it to any Base address (above)                    live
+earn    season 1   up to 50 HAJ each for using haj, and ranks share 50,000 HAJ (above)                  Dec 18
+        creators   mint your GitHub repo as a coin and keep 0.445% of every trade of it                 live
+next    bounties   put $HAJ on a venture's GitHub issues, paid out when the maintainer approves
+                   the work, from an escrow contract reviewed before it holds any money
+                   5% fee on top, $1 minimum                                                            next
+
+treasury  0xA72BC476De07d553bBAF1048cFb9984C4058878D   a Ledger · Compute, x402, haj's share of venture trades
+```
+
+**Ventures** · GitHub repos minted as coins on haj's own Bankr launchpad, bought and sold in $HAJ
+
+```
+mint       a member proves on GitHub they administer a public repo · haj's server signs that one launch and the
+           launchpad refuses any it hasn't signed · the member's haj wallet sends it and pays the gas
+           one coin per repo · 3 mints per member a day
+launchpad  #13 on Bankr's Launch SDK, Base · registered from the founder's Ledger · every coin's fee fixed at 1%
+
+buy        $HAJ → ETH in the $HAJ pool → WETH → the coin in its Bankr pool        one transaction (Uniswap's Universal
+sell       the coin → WETH → ETH → $HAJ in the $HAJ pool, back to the wallet      Router), at least the quote less 3%
+           no haj fee on top · the $HAJ leg pays this pool's own 1%, like any $HAJ trade
+```
+
+A venture coin's 1% trading fee, split by Bankr's contracts at launch and fixed for good:
+
+```
+0.445%  the repo's creator          claimed from the venture's page, to their haj wallet
+0.216%  auto-LP                     back into the coin's pool
+0.180%  haj's treasury              the launchpad's payee: 20% of what's left after Bankr's cut
+0.109%  the coin's holders
+0.050%  Bankr
+```
+
+Proven on a fork of Base against the live $SHARKS pool, with the transactions the app sends:
+
+```
+buy      426.41 HAJ → 71,362,140 SHARKS      exactly the quote · the router left holding 0 ETH and 0 WETH
+buy      106.60 HAJ → 17,639,080 SHARKS      exactly the quote
+sell     89,001,220 SHARKS → 512.02 HAJ      exactly the quote · 533.01 HAJ in, 512.02 back: each leg's fee and impact
+claim    0.0000512 WETH to the creator       their share of those three trades, exactly what was owed, none left
+```
+
+The first venture, minted from a haj wallet:
+
+```
+$SHARKS  0x1d6578baf27b3c5e6dbe1b7931fd4ff02f1ccd5b   stackedlol/ascii-sharks · minted Dec 7, 2026
+```
+
+[the mint](https://basescan.org/tx/0xf5969218b9c8abf88685852fe98805ead879de4d867e44f923623f9f134a8423) ·
+[launchpad #13](https://basescan.org/tx/0x780fef03e85721c0c314b37b44f634af140a147e95798e7dc9521da8694d6924) ·
+[haj's treasury](https://basescan.org/address/0xA72BC476De07d553bBAF1048cFb9984C4058878D) ·
+[$HAJ burned for Swim](https://basescan.org/token/0x1F6dCE8488Db35650480b210D6C5498bEeAa4bee?a=0x000000000000000000000000000000000000dEaD)
+
+<sub>Venture coins are their creators' tokens on Bankr's contracts, not $HAJ. haj checks who may mint a repo, not
+what its coin is worth.</sub>
+
 **Run it**
 
 ```sh
